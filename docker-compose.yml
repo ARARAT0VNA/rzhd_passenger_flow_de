@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    container_name: rzd_postgres_v2
+    environment:
+      POSTGRES_USER: rzd_user
+      POSTGRES_PASSWORD: rzd_password
+      POSTGRES_DB: rzd_intercity_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data_v2:/var/lib/postgresql/data
+volumes:
+  postgres_data_v2:
